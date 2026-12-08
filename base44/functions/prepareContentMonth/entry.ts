@@ -5,7 +5,13 @@ import {
   ensureStatuses, cuCreateTask, cuComment, getPriorTopics, fetchBriefExcerpt, ASSIGNEE_USER_ID, CLICKUP
 } from '../../shared/monthlyRun.ts';
 
+// Monthly ClickUp content automation is permanently disabled.
+const MONTHLY_AUTOMATION_DISABLED = true;
+
 export default async function(req) {
+  if (MONTHLY_AUTOMATION_DISABLED) {
+    return Response.json({ disabled: true, reason: 'Monthly ClickUp content automation is disabled.' }, { status: 410 });
+  }
   try {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
